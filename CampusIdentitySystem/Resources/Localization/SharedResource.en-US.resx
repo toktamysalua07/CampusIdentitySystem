@@ -244,6 +244,9 @@
   <data name="Register_RoleFailed" xml:space="preserve">
     <value>The role could not be assigned, so registration was cancelled. Please try again later.</value>
   </data>
+  <data name="Register_Failed" xml:space="preserve">
+    <value>Registration could not be completed. The account was not activated. Please try again later.</value>
+  </data>
   <data name="Rule_Length" xml:space="preserve">
     <value>At least 8 characters</value>
   </data>

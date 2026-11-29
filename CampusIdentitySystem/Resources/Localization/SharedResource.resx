@@ -244,6 +244,9 @@
   <data name="Register_RoleFailed" xml:space="preserve">
     <value>Аккаунтқа рөл беру мүмкін болмады, сондықтан тіркелу тоқтатылды. Кейінірек қайталап көріңіз.</value>
   </data>
+  <data name="Register_Failed" xml:space="preserve">
+    <value>Тіркелуді аяқтау мүмкін болмады. Аккаунт белсендірілмеді. Кейінірек қайталап көріңіз.</value>
+  </data>
   <data name="Rule_Length" xml:space="preserve">
     <value>Кемінде 8 таңба</value>
   </data>

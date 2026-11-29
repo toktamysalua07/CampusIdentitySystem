@@ -59,33 +59,51 @@ public class AccountController(
             CreatedAt = DateTime.UtcNow
         };
 
-        // CreateAsync және AddToRoleAsync бір транзакцияда: рөл берілмесе, жартылай аккаунт қалмайды.
+        // CreateAsync пен AddToRoleAsync бір DbContext-ті қолданады, сондықтан екеуі бір EF Core транзакциясында
+        // орындалады: тек екеуі де сәтті болса ғана Commit жасалады. Компенсациялық DeleteAsync қажет емес.
         await using var transaction = await db.Database.BeginTransactionAsync();
-
-        var createResult = await userManager.CreateAsync(user, model.Password);
-        if (!createResult.Succeeded)
+        try
         {
-            await transaction.RollbackAsync();
-            logger.LogInformation("Registration rejected by Identity: {ErrorCodes}",
-                string.Join(", ", createResult.Errors.Select(error => error.Code)));
-            AddIdentityErrors(createResult);
+            var createResult = await userManager.CreateAsync(user, model.Password);
+            if (!createResult.Succeeded)
+            {
+                logger.LogInformation("Registration rejected by Identity: {ErrorCodes}", ErrorCodes(createResult));
+                if (!await TryRollbackAsync(transaction))
+                {
+                    ModelState.AddModelError(string.Empty, localizer["Register_Failed"]);
+                    return View(model);
+                }
+
+                AddIdentityErrors(createResult);
+                return View(model);
+            }
+
+            // Рөл ТЕК серверде тағайындалады — формадан ешқандай Role мәні қабылданбайды.
+            var roleResult = await userManager.AddToRoleAsync(user, RoleNames.Student);
+            if (!roleResult.Succeeded)
+            {
+                var rolledBack = await TryRollbackAsync(transaction);
+                logger.LogError("Student role assignment failed: {ErrorCodes}. Transaction rollback succeeded: {RolledBack}",
+                    ErrorCodes(roleResult), rolledBack);
+                // Rollback сәтсіз болса, «тіркелу тоқтатылды» деп мәлімдемейміз — тек жалпы қауіпсіз хабарлама.
+                ModelState.AddModelError(string.Empty, localizer[rolledBack ? "Register_RoleFailed" : "Register_Failed"]);
+                return View(model);
+            }
+
+            await transaction.CommitAsync();
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            // Дерекқор немесе Identity ерекше жағдайы (мысалы, DbUpdateException, рөл жоқ болса InvalidOperationException).
+            var rolledBack = await TryRollbackAsync(transaction);
+            logger.LogError(exception, "Registration failed with an exception. Transaction rollback succeeded: {RolledBack}", rolledBack);
+            ModelState.AddModelError(string.Empty, localizer["Register_Failed"]);
             return View(model);
         }
 
-        // Рөл ТЕК серверде тағайындалады — формадан ешқандай Role мәні қабылданбайды.
-        var roleResult = await userManager.AddToRoleAsync(user, RoleNames.Student);
-        if (!roleResult.Succeeded)
-        {
-            await transaction.RollbackAsync();
-            logger.LogError("Student role assignment failed, registration rolled back: {ErrorCodes}",
-                string.Join(", ", roleResult.Errors.Select(error => error.Code)));
-            ModelState.AddModelError(string.Empty, localizer["Register_RoleFailed"]);
-            return View(model);
-        }
-
-        await transaction.CommitAsync();
         logger.LogInformation("User {UserId} registered and assigned role {Role}.", user.Id, RoleNames.Student);
 
+        // Тек Commit сәтті болғаннан кейін ғана жүйеге кіргіземіз — жартылай тіркелген аккаунт ешқашан кірмейді.
         await signInManager.SignInAsync(user, isPersistent: false);
         TempData.ToastSuccess(localizer["Toast_RegisterSuccess", user.FirstName]);
         return RedirectToAction("Index", "Dashboard");
@@ -172,6 +190,28 @@ public class AccountController(
     // ------------------------------------------------------------------ Helpers
 
     private bool IsSignedIn() => signInManager.IsSignedIn(User);
+
+    private static string ErrorCodes(IdentityResult result) =>
+        string.Join(", ", result.Errors.Select(error => error.Code));
+
+    /// <summary>
+    /// Транзакцияны кері қайтарады және нәтижесін шынайы қайтарады: rollback сәтсіз болса, false
+    /// қайтарылып, журналға Critical деңгейде жазылады (құпия мәндерсіз).
+    /// </summary>
+    private async Task<bool> TryRollbackAsync(Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction)
+    {
+        try
+        {
+            await transaction.RollbackAsync();
+            db.ChangeTracker.Clear(); // сәтсіз пайдаланушы нысаны контексте қалмауы үшін
+            return true;
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            logger.LogCritical(exception, "Registration transaction rollback failed. The database must be checked for an incomplete account.");
+            return false;
+        }
+    }
 
     private string? SafeReturnUrl(string? returnUrl) =>
         !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;

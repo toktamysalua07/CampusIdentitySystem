@@ -244,6 +244,9 @@
   <data name="Register_RoleFailed" xml:space="preserve">
     <value>Не удалось назначить роль, поэтому регистрация отменена. Попробуйте позже.</value>
   </data>
+  <data name="Register_Failed" xml:space="preserve">
+    <value>Не удалось завершить регистрацию. Аккаунт не активирован. Попробуйте позже.</value>
+  </data>
   <data name="Rule_Length" xml:space="preserve">
     <value>Не менее 8 символов</value>
   </data>

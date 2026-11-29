@@ -13,6 +13,8 @@ CampusIdentitySystem — студенттер мен әкімшілерге ар
 ## Мүмкіндіктер
 
 - Тіркелу: DataAnnotations валидациясы, күшті құпия сөз талаптары, Student рөлін тек серверде тағайындау.
+  `CreateAsync` + `AddToRoleAsync` бір EF Core транзакциясында: рөл берілмесе немесе ерекше жағдай болса — rollback,
+  рөлсіз аккаунт қалмайды және пайдаланушы жүйеге кіргізілмейді.
 - Кіру / шығу: `SignInManager`, «Мені есте сақтау», 5 сәтсіз әрекеттен кейін бұғаттау, Logout тек POST арқылы.
 - Рөлдер: `Admin` және `Student`, іске қосылғанда `RoleManager` арқылы идемпотентті seed.
 - Студенттер тізімі: аватар (инициалдар), іздеу, сұрыптау, беттеу. Admin email және «Жою» батырмасын көреді.
@@ -58,7 +60,7 @@ CampusIdentitySystem/                     ← репозиторий түбір�
 │   ├── Views/         Razor беттері
 │   ├── wwwroot/       css/site.css, js/site.js, js/theme-init.js, icons/sprite.svg
 │   └── Program.cs
-├── CampusIdentitySystem.Tests/           ← xUnit интеграциялық тесттері (40 тест)
+├── CampusIdentitySystem.Tests/           ← xUnit интеграциялық тесттері (44 тест)
 └── docs/
     ├── screenshots/   10 нақты скриншот
     ├── testing.md
@@ -159,8 +161,8 @@ dotnet user-secrets set "SeedAdmin:LastName" "<ТЕГІ>"
 dotnet test        # репозиторий түбірінен
 ```
 
-40 xUnit интеграциялық тест (`WebApplicationFactory<Program>`, әр тест класына жеке уақытша SQLite дерекқоры).
-Соңғы нәтиже: **40 / 40 өтті**. Толығырақ: [docs/testing.md](docs/testing.md).
+44 xUnit интеграциялық тест (`WebApplicationFactory<Program>`, әр тест класына жеке уақытша SQLite дерекқоры),
+оның ішінде тіркелу атомарлығының 4 тесті (`RegistrationAtomicityTests`). Соңғы нәтиже: **44 / 44 өтті**. Толығырақ: [docs/testing.md](docs/testing.md).
 
 ## Скриншоттар
 
@@ -182,6 +184,9 @@ dotnet test        # репозиторий түбірінен
 ## Қауіпсіздік
 
 - Identity құпия сөз хэштеуі (PBKDF2), ашық құпия сөз сақталмайды және журналға жазылмайды.
+- Барлық `IdentityResult` мәндері (`CreateAsync`, `AddToRoleAsync`, `DeleteAsync`, `UpdateAsync`, `RoleManager.CreateAsync`)
+  айнымалыға сақталып, `Succeeded` тексеріледі; қате кодтары журналға жазылады, пайдаланушыға локализацияланған хабарлама шығады.
+  Тіркелуде rollback-тің өзі сәтсіз болса, бұл `Critical` деңгейде журналға жазылады және «тоқтатылды» деп жалған мәлімдеме жасалмайды.
 - Рөлдік авторизация серверде (`[Authorize]`, `[Authorize(Roles = "Admin")]`), батырманы жасыру — тек UX.
 - CSRF: барлық POST әрекеттерінде `[ValidateAntiForgeryToken]` (Logout, Delete, Register, Login, Profile, SetLanguage).
 - Overposting: формалар тек ViewModel қабылдайды, `ApplicationUser` формадан байланыстырылмайды, Role өрісі жоқ.

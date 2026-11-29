@@ -17,12 +17,20 @@ public static class IdentitySeeder
         var logger = services.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(IdentitySeeder).FullName!);
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
 
-        await EnsureRolesAsync(roleManager, logger);
+        if (!await EnsureRolesAsync(roleManager, logger))
+        {
+            // Рөлдер толық жасалмаса, Admin аккаунтын рөлсіз қалдырмау үшін оны жасамаймыз.
+            logger.LogError("Not all roles exist. Seed Admin account creation was skipped.");
+            return;
+        }
+
         await EnsureAdminAsync(services, logger, cancellationToken);
     }
 
-    private static async Task EnsureRolesAsync(RoleManager<IdentityRole> roleManager, ILogger logger)
+    /// <returns>Барлық рөлдер бар болса — true.</returns>
+    private static async Task<bool> EnsureRolesAsync(RoleManager<IdentityRole> roleManager, ILogger logger)
     {
+        var allRolesExist = true;
         foreach (var roleName in RoleNames.All)
         {
             if (await roleManager.RoleExistsAsync(roleName))
@@ -37,9 +45,12 @@ public static class IdentitySeeder
             }
             else
             {
+                allRolesExist = false;
                 logger.LogError("Role {Role} could not be created: {Errors}", roleName, DescribeErrors(result));
             }
         }
+
+        return allRolesExist;
     }
 
     private static async Task EnsureAdminAsync(IServiceProvider services, ILogger logger, CancellationToken cancellationToken)
@@ -90,24 +101,52 @@ public static class IdentitySeeder
         var db = services.GetRequiredService<AppDbContext>();
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
 
-        var createResult = await userManager.CreateAsync(admin, password);
-        if (!createResult.Succeeded)
+        try
         {
-            await transaction.RollbackAsync(cancellationToken);
-            logger.LogError("Seed Admin account could not be created: {Errors}", DescribeErrors(createResult));
+            var createResult = await userManager.CreateAsync(admin, password);
+            if (!createResult.Succeeded)
+            {
+                var rolledBack = await TryRollbackAsync(transaction, db, logger);
+                logger.LogError("Seed Admin account could not be created: {Errors}. Rollback succeeded: {RolledBack}",
+                    DescribeErrors(createResult), rolledBack);
+                return;
+            }
+
+            var roleResult = await userManager.AddToRoleAsync(admin, RoleNames.Admin);
+            if (!roleResult.Succeeded)
+            {
+                var rolledBack = await TryRollbackAsync(transaction, db, logger);
+                logger.LogError("Seed Admin role assignment failed: {Errors}. Rollback succeeded: {RolledBack}",
+                    DescribeErrors(roleResult), rolledBack);
+                return;
+            }
+
+            await transaction.CommitAsync(cancellationToken);
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            var rolledBack = await TryRollbackAsync(transaction, db, logger);
+            logger.LogError(exception, "Seed Admin creation failed with an exception. Rollback succeeded: {RolledBack}", rolledBack);
             return;
         }
 
-        var roleResult = await userManager.AddToRoleAsync(admin, RoleNames.Admin);
-        if (!roleResult.Succeeded)
-        {
-            await transaction.RollbackAsync(cancellationToken);
-            logger.LogError("Seed Admin role assignment failed, account creation rolled back: {Errors}", DescribeErrors(roleResult));
-            return;
-        }
-
-        await transaction.CommitAsync(cancellationToken);
         logger.LogInformation("Seed Admin account created ({UserId}).", admin.Id);
+    }
+
+    private static async Task<bool> TryRollbackAsync(
+        Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction, AppDbContext db, ILogger logger)
+    {
+        try
+        {
+            await transaction.RollbackAsync();
+            db.ChangeTracker.Clear();
+            return true;
+        }
+        catch (Exception exception) when (exception is not OperationCanceledException)
+        {
+            logger.LogCritical(exception, "Seed Admin transaction rollback failed. Check the database for an Admin account without a role.");
+            return false;
+        }
     }
 
     private static string Limit(string? value, string fallback)
