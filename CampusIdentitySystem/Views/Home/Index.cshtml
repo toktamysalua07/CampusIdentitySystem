@@ -1,0 +1,148 @@
+﻿@{
+    ViewData["Title"] = L["Home_Title"];
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
+}
+
+<section class="hero" aria-labelledby="hero-title">
+    <div>
+        <span class="eyebrow"><icon name="cap" />@L["Home_Eyebrow"]</span>
+        <h1 id="hero-title">@L["Home_HeroTitleStart"] <em>@L["Home_HeroTitleAccent"]</em></h1>
+        <p class="lead">@L["Home_HeroLead"]</p>
+        <div class="hero-actions">
+            @if (isSignedIn)
+            {
+                <a class="btn btn-primary btn-lg" asp-controller="Dashboard" asp-action="Index"><icon name="dashboard" />@L["Home_GoToDashboard"]</a>
+                <a class="btn btn-lg" asp-controller="Students" asp-action="Index"><icon name="users" />@L["Nav_Students"]</a>
+            }
+            else
+            {
+                <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register"><icon name="user-plus" />@L["Home_CtaRegister"]</a>
+                <a class="btn btn-lg" asp-controller="Account" asp-action="Login"><icon name="log-in" />@L["Home_CtaLogin"]</a>
+            }
+        </div>
+        <div class="hero-meta">
+            <span><icon name="shield-check" />ASP.NET Core Identity</span>
+            <span><icon name="database" />SQLite · EF Core</span>
+            <span><icon name="globe" />Қазақша · Русский · English</span>
+        </div>
+    </div>
+
+    <div class="id-card" aria-hidden="true">
+        <div class="id-card-head">
+            <span>Campus ID</span>
+            <icon name="logo" />
+        </div>
+        <div class="id-card-body">
+            <span class="avatar avatar-lg">CI</span>
+            <div class="grow">
+                <div class="id-card-line w80"></div>
+                <div class="id-card-line w60"></div>
+                <div class="id-card-line w40"></div>
+            </div>
+        </div>
+        <div class="id-card-roles">
+            <span class="badge badge-student"><icon name="cap" />@L["Role_Student"]</span>
+            <span class="badge badge-admin"><icon name="shield" />@L["Role_Admin"]</span>
+        </div>
+        <div class="id-card-foot"><icon name="check-circle" />@L["Home_CardVerified"]</div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="features-title">
+    <div class="section-head">
+        <span class="eyebrow">@L["Home_FeaturesEyebrow"]</span>
+        <h2 id="features-title">@L["Home_FeaturesTitle"]</h2>
+        <p>@L["Home_FeaturesLead"]</p>
+    </div>
+    <div class="grid grid-4">
+        <article class="card feature">
+            <span class="feature-icon"><icon name="fingerprint" /></span>
+            <h3>@L["Home_FeatureAuthTitle"]</h3>
+            <p>@L["Home_FeatureAuthText"]</p>
+        </article>
+        <article class="card feature">
+            <span class="feature-icon"><icon name="key" /></span>
+            <h3>@L["Home_FeatureRolesTitle"]</h3>
+            <p>@L["Home_FeatureRolesText"]</p>
+        </article>
+        <article class="card feature">
+            <span class="feature-icon"><icon name="shield-check" /></span>
+            <h3>@L["Home_FeatureSecurityTitle"]</h3>
+            <p>@L["Home_FeatureSecurityText"]</p>
+        </article>
+        <article class="card feature">
+            <span class="feature-icon"><icon name="users" /></span>
+            <h3>@L["Home_FeatureStudentsTitle"]</h3>
+            <p>@L["Home_FeatureStudentsText"]</p>
+        </article>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="matrix-title">
+    <div class="section-head">
+        <span class="eyebrow">@L["Home_MatrixEyebrow"]</span>
+        <h2 id="matrix-title">@L["Home_MatrixTitle"]</h2>
+        <p>@L["Home_MatrixLead"]</p>
+    </div>
+    <div class="card table-card">
+        <table class="table matrix">
+            <caption class="visually-hidden">@L["Home_MatrixTitle"]</caption>
+            <thead>
+                <tr>
+                    <th scope="col">@L["Matrix_Resource"]</th>
+                    <th scope="col">@L["Role_Guest"]</th>
+                    <th scope="col">@L["Role_Student"]</th>
+                    <th scope="col">@L["Role_Admin"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var rows = new (string Key, bool Guest, bool Student, bool Admin)[]
+                    {
+                        ("Nav_Home", true, true, true),
+                        ("Nav_Register", true, false, false),
+                        ("Nav_Login", true, false, false),
+                        ("Nav_Dashboard", false, true, true),
+                        ("Nav_Students", false, true, true),
+                        ("Nav_Profile", false, true, true),
+                        ("Matrix_DeleteStudent", false, false, true),
+                        ("Nav_Admin", false, false, true),
+                        ("Nav_Logout", false, true, true)
+                    };
+                }
+                @foreach (var row in rows)
+                {
+                    <tr>
+                        <th scope="row">@L[row.Key]</th>
+                        @foreach (var allowed in new[] { row.Guest, row.Student, row.Admin })
+                        {
+                            <td>
+                                @if (allowed)
+                                {
+                                    <span class="matrix-yes"><icon name="check" />@L["Common_Yes"]</span>
+                                }
+                                else
+                                {
+                                    <span class="matrix-no"><icon name="x" />@L["Common_No"]</span>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section">
+    <div class="card coursework">
+        <div class="coursework-info">
+            <span class="feature-icon"><icon name="book" /></span>
+            <div>
+                <h2>Alua — Week 5 Coursework</h2>
+                <p class="muted no-margin">@L["Home_CourseworkText"]</p>
+            </div>
+        </div>
+        <span class="badge badge-neutral"><icon name="sparkle" />.NET 10 · ASP.NET Core MVC</span>
+    </div>
+</section>

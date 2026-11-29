@@ -1,0 +1,18 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = L["Error_Title"];
+}
+
+<section class="card status-page" aria-labelledby="error-title">
+    <span class="status-icon"><icon name="alert" class="icon-xl" /></span>
+    <div class="status-code">500 · @L["Error_Code"]</div>
+    <h1 id="error-title">@L["Error_Heading"]</h1>
+    <p>@L["Error_Text"]</p>
+    @if (Model?.ShowRequestId == true)
+    {
+        <p class="request-id">@L["Error_RequestId"] <code>@Model.RequestId</code></p>
+    }
+    <div class="status-actions">
+        <a class="btn btn-primary" asp-controller="Home" asp-action="Index"><icon name="home" />@L["Common_BackHome"]</a>
+    </div>
+</section>

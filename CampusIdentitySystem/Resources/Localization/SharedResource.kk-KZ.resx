@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Meta_Description" xml:space="preserve">
+    <value>CampusIdentitySystem — ASP.NET Core Identity негізіндегі университет порталы: тіркелу, кіру және рөлдік рұқсаттар.</value>
+  </data>
+  <data name="Brand_HomeLink" xml:space="preserve">
+    <value>CampusIdentity — басты бет</value>
+  </data>
+  <data name="Brand_Attribution" xml:space="preserve">
+    <value>Alua — Week 5 Coursework</value>
+  </data>
+  <data name="Footer_Stack" xml:space="preserve">
+    <value>ASP.NET Core MVC · Identity · SQLite · .NET 10</value>
+  </data>
+  <data name="Nav_Main" xml:space="preserve">
+    <value>Негізгі навигация</value>
+  </data>
+  <data name="Nav_SkipToContent" xml:space="preserve">
+    <value>Негізгі мазмұнға өту</value>
+  </data>
+  <data name="Nav_Toggle" xml:space="preserve">
+    <value>Мәзірді ашу/жабу</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Басты бет</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Басқару тақтасы</value>
+  </data>
+  <data name="Nav_Students" xml:space="preserve">
+    <value>Студенттер тізімі</value>
+  </data>
+  <data name="Nav_Profile" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>Әкімші тақтасы</value>
+  </data>
+  <data name="Nav_Login" xml:space="preserve">
+    <value>Кіру</value>
+  </data>
+  <data name="Nav_Register" xml:space="preserve">
+    <value>Тіркелу</value>
+  </data>
+  <data name="Nav_Logout" xml:space="preserve">
+    <value>Шығу</value>
+  </data>
+  <data name="Toolbar_Language" xml:space="preserve">
+    <value>Тіл</value>
+  </data>
+  <data name="Toolbar_Theme" xml:space="preserve">
+    <value>Тақырып</value>
+  </data>
+  <data name="Toolbar_UserMenu" xml:space="preserve">
+    <value>Пайдаланушы мәзірі</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Жарық</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Қараңғы</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Жүйелік</value>
+  </data>
+  <data name="Role_Admin" xml:space="preserve">
+    <value>Әкімші</value>
+  </data>
+  <data name="Role_Student" xml:space="preserve">
+    <value>Студент</value>
+  </data>
+  <data name="Role_Guest" xml:space="preserve">
+    <value>Қонақ</value>
+  </data>
+  <data name="Role_None" xml:space="preserve">
+    <value>Рөлсіз</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Иә</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>Жоқ</value>
+  </data>
+  <data name="Common_Allowed" xml:space="preserve">
+    <value>рұқсат етілген</value>
+  </data>
+  <data name="Common_NotAllowed" xml:space="preserve">
+    <value>рұқсат етілмеген</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Жабу</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Бас тарту</value>
+  </data>
+  <data name="Common_Confirm" xml:space="preserve">
+    <value>Растау</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Жою</value>
+  </data>
+  <data name="Common_BackHome" xml:space="preserve">
+    <value>Басты бетке</value>
+  </data>
+  <data name="Js_ShowPassword" xml:space="preserve">
+    <value>Құпия сөзді көрсету</value>
+  </data>
+  <data name="Js_HidePassword" xml:space="preserve">
+    <value>Құпия сөзді жасыру</value>
+  </data>
+  <data name="Js_RuleMet" xml:space="preserve">
+    <value>орындалды</value>
+  </data>
+  <data name="Js_RuleNotMet" xml:space="preserve">
+    <value>орындалмады</value>
+  </data>
+  <data name="Js_ConfirmTitle" xml:space="preserve">
+    <value>Әрекетті растаңыз</value>
+  </data>
+  <data name="Js_ConfirmMessage" xml:space="preserve">
+    <value>Бұл әрекетті орындағыңыз келетініне сенімдісіз бе?</value>
+  </data>
+  <data name="Js_ThemeChanged" xml:space="preserve">
+    <value>Тақырып өзгертілді: {0}</value>
+  </data>
+  <data name="Home_Title" xml:space="preserve">
+    <value>Басты бет</value>
+  </data>
+  <data name="Home_Eyebrow" xml:space="preserve">
+    <value>Университет порталы</value>
+  </data>
+  <data name="Home_HeroTitleStart" xml:space="preserve">
+    <value>Кампусқа бір қауіпсіз</value>
+  </data>
+  <data name="Home_HeroTitleAccent" xml:space="preserve">
+    <value>сәйкестендіру жүйесі</value>
+  </data>
+  <data name="Home_HeroLead" xml:space="preserve">
+    <value>CampusIdentitySystem — студенттер мен әкімшілерге арналған портал. Тіркелу, жүйеге кіру және рөлге негізделген рұқсаттар ASP.NET Core Identity арқылы жүзеге асырылады.</value>
+  </data>
+  <data name="Home_CtaRegister" xml:space="preserve">
+    <value>Тіркелу</value>
+  </data>
+  <data name="Home_CtaLogin" xml:space="preserve">
+    <value>Жүйеге кіру</value>
+  </data>
+  <data name="Home_GoToDashboard" xml:space="preserve">
+    <value>Басқару тақтасына өту</value>
+  </data>
+  <data name="Home_CardVerified" xml:space="preserve">
+    <value>Identity арқылы расталған</value>
+  </data>
+  <data name="Home_FeaturesEyebrow" xml:space="preserve">
+    <value>Мүмкіндіктер</value>
+  </data>
+  <data name="Home_FeaturesTitle" xml:space="preserve">
+    <value>Порталда не бар?</value>
+  </data>
+  <data name="Home_FeaturesLead" xml:space="preserve">
+    <value>Аутентификация, авторизация және студенттерді басқару — бір жүйеде, қауіпсіздік талаптарына сай.</value>
+  </data>
+  <data name="Home_FeatureAuthTitle" xml:space="preserve">
+    <value>Аутентификация</value>
+  </data>
+  <data name="Home_FeatureAuthText" xml:space="preserve">
+    <value>Тіркелу және кіру UserManager мен SignInManager арқылы. Құпия сөздер хэштеліп сақталады.</value>
+  </data>
+  <data name="Home_FeatureRolesTitle" xml:space="preserve">
+    <value>Рөлдер мен рұқсаттар</value>
+  </data>
+  <data name="Home_FeatureRolesText" xml:space="preserve">
+    <value>Admin және Student рөлдері. Әр әрекет [Authorize] атрибуты арқылы серверде тексеріледі.</value>
+  </data>
+  <data name="Home_FeatureSecurityTitle" xml:space="preserve">
+    <value>Қауіпсіздік</value>
+  </data>
+  <data name="Home_FeatureSecurityText" xml:space="preserve">
+    <value>CSRF қорғанысы, 5 сәтсіз әрекеттен кейін бұғаттау, HttpOnly cookie және open redirect-тен қорғау.</value>
+  </data>
+  <data name="Home_FeatureStudentsTitle" xml:space="preserve">
+    <value>Студенттерді басқару</value>
+  </data>
+  <data name="Home_FeatureStudentsText" xml:space="preserve">
+    <value>Іздеу, сұрыптау және беттеу бар студенттер тізімі. Студентті тек әкімші жоя алады.</value>
+  </data>
+  <data name="Home_MatrixEyebrow" xml:space="preserve">
+    <value>Рұқсаттар матрицасы</value>
+  </data>
+  <data name="Home_MatrixTitle" xml:space="preserve">
+    <value>Кім не істей алады?</value>
+  </data>
+  <data name="Home_MatrixLead" xml:space="preserve">
+    <value>Рұқсаттар интерфейсте ғана емес, серверде де тексеріледі.</value>
+  </data>
+  <data name="Home_CourseworkText" xml:space="preserve">
+    <value>5-апта тапсырмасы: ASP.NET Core Identity жүйесі арқылы тіркелу, кіру және рөлдік рұқсаттарды іске асыру.</value>
+  </data>
+  <data name="Matrix_Resource" xml:space="preserve">
+    <value>Ресурс</value>
+  </data>
+  <data name="Matrix_DeleteStudent" xml:space="preserve">
+    <value>Студентті жою</value>
+  </data>
+  <data name="Register_Title" xml:space="preserve">
+    <value>Тіркелу</value>
+  </data>
+  <data name="Register_Heading" xml:space="preserve">
+    <value>Аккаунт жасау</value>
+  </data>
+  <data name="Register_Subtitle" xml:space="preserve">
+    <value>Деректеріңізді енгізіңіз — тіркелгеннен кейін бірден жүйеге кіресіз.</value>
+  </data>
+  <data name="Register_AsideTitle" xml:space="preserve">
+    <value>Кампусқа қош келдіңіз</value>
+  </data>
+  <data name="Register_AsideText" xml:space="preserve">
+    <value>Тіркелу бірнеше секундты алады. Аккаунт қауіпсіз сақталады.</value>
+  </data>
+  <data name="Register_AsidePoint1" xml:space="preserve">
+    <value>Жеке басқару тақтасы және профиль</value>
+  </data>
+  <data name="Register_AsidePoint2" xml:space="preserve">
+    <value>Студенттер тізіміне қолжетімділік</value>
+  </data>
+  <data name="Register_AsidePoint3" xml:space="preserve">
+    <value>Құпия сөз тек хэш түрінде сақталады</value>
+  </data>
+  <data name="Register_RoleNote" xml:space="preserve">
+    <value>Жаңа аккаунттарға Student рөлі серверде автоматты түрде беріледі.</value>
+  </data>
+  <data name="Register_PasswordRules" xml:space="preserve">
+    <value>Құпия сөз талаптары</value>
+  </data>
+  <data name="Register_Submit" xml:space="preserve">
+    <value>Тіркелу</value>
+  </data>
+  <data name="Register_HaveAccount" xml:space="preserve">
+    <value>Аккаунтыңыз бар ма?</value>
+  </data>
+  <data name="Register_RoleFailed" xml:space="preserve">
+    <value>Аккаунтқа рөл беру мүмкін болмады, сондықтан тіркелу тоқтатылды. Кейінірек қайталап көріңіз.</value>
+  </data>
+  <data name="Rule_Length" xml:space="preserve">
+    <value>Кемінде 8 таңба</value>
+  </data>
+  <data name="Rule_Upper" xml:space="preserve">
+    <value>Бас әріп (A–Z)</value>
+  </data>
+  <data name="Rule_Lower" xml:space="preserve">
+    <value>Кіші әріп (a–z)</value>
+  </data>
+  <data name="Rule_Digit" xml:space="preserve">
+    <value>Цифр (0–9)</value>
+  </data>
+  <data name="Rule_Special" xml:space="preserve">
+    <value>Арнайы таңба (!@#$…)</value>
+  </data>
+  <data name="Field_FirstName" xml:space="preserve">
+    <value>Аты</value>
+  </data>
+  <data name="Field_LastName" xml:space="preserve">
+    <value>Тегі</value>
+  </data>
+  <data name="Field_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Field_Password" xml:space="preserve">
+    <value>Құпия сөз</value>
+  </data>
+  <data name="Field_ConfirmPassword" xml:space="preserve">
+    <value>Құпия сөзді қайталаңыз</value>
+  </data>
+  <data name="Field_RememberMe" xml:space="preserve">
+    <value>Мені есте сақтау</value>
+  </data>
+  <data name="Placeholder_FirstName" xml:space="preserve">
+    <value>Мысалы, Айгерім</value>
+  </data>
+  <data name="Placeholder_LastName" xml:space="preserve">
+    <value>Мысалы, Сәрсенова</value>
+  </data>
+  <data name="Placeholder_Email" xml:space="preserve">
+    <value>name@example.com</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>Кіру</value>
+  </data>
+  <data name="Login_Heading" xml:space="preserve">
+    <value>Жүйеге кіру</value>
+  </data>
+  <data name="Login_Subtitle" xml:space="preserve">
+    <value>Email мен құпия сөзді енгізіңіз.</value>
+  </data>
+  <data name="Login_AsideTitle" xml:space="preserve">
+    <value>Қауіпсіз кіру</value>
+  </data>
+  <data name="Login_AsideText" xml:space="preserve">
+    <value>Сессия HttpOnly cookie арқылы қорғалған.</value>
+  </data>
+  <data name="Login_AsidePoint1" xml:space="preserve">
+    <value>5 сәтсіз әрекеттен кейін аккаунт уақытша бұғатталады</value>
+  </data>
+  <data name="Login_AsidePoint2" xml:space="preserve">
+    <value>Барлық формалар CSRF шабуылынан қорғалған</value>
+  </data>
+  <data name="Login_AsidePoint3" xml:space="preserve">
+    <value>Тек жергілікті бетке қайта бағыттау рұқсат етіледі</value>
+  </data>
+  <data name="Login_ReturnNotice" xml:space="preserve">
+    <value>Бұл бетті ашу үшін алдымен жүйеге кіріңіз.</value>
+  </data>
+  <data name="Login_Submit" xml:space="preserve">
+    <value>Кіру</value>
+  </data>
+  <data name="Login_NoAccount" xml:space="preserve">
+    <value>Аккаунтыңыз жоқ па?</value>
+  </data>
+  <data name="Login_Failed" xml:space="preserve">
+    <value>Email немесе құпия сөз қате, не аккаунт уақытша қолжетімсіз. Қайталап көріңіз.</value>
+  </data>
+  <data name="Toast_RegisterSuccess" xml:space="preserve">
+    <value>Тіркелу сәтті аяқталды. Қош келдіңіз, {0}!</value>
+  </data>
+  <data name="Toast_LoginSuccess" xml:space="preserve">
+    <value>Жүйеге сәтті кірдіңіз. Сәлем, {0}!</value>
+  </data>
+  <data name="Toast_LogoutSuccess" xml:space="preserve">
+    <value>Жүйеден шықтыңыз.</value>
+  </data>
+  <data name="Toast_ProfileUpdated" xml:space="preserve">
+    <value>Профиль сәтті жаңартылды.</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Басқару тақтасы</value>
+  </data>
+  <data name="Dashboard_Greeting" xml:space="preserve">
+    <value>Сәлем, {0}!</value>
+  </data>
+  <data name="Dashboard_EditProfile" xml:space="preserve">
+    <value>Профильді өңдеу</value>
+  </data>
+  <data name="Dashboard_RegisteredOn" xml:space="preserve">
+    <value>Тіркелген күні</value>
+  </data>
+  <data name="Dashboard_TotalStudents" xml:space="preserve">
+    <value>Тіркелген студенттер</value>
+  </data>
+  <data name="Dashboard_YourRole" xml:space="preserve">
+    <value>Сіздің рөліңіз</value>
+  </data>
+  <data name="Dashboard_Shortcuts" xml:space="preserve">
+    <value>Жылдам өту</value>
+  </data>
+  <data name="Dashboard_ProfileShortcut" xml:space="preserve">
+    <value>Аты-жөніңізді қарау және өзгерту</value>
+  </data>
+  <data name="Dashboard_DirectoryShortcut" xml:space="preserve">
+    <value>Барлық студенттерді іздеу және қарау</value>
+  </data>
+  <data name="Dashboard_AdminShortcut" xml:space="preserve">
+    <value>Статистика және студенттерді басқару</value>
+  </data>
+  <data name="Dashboard_Permissions" xml:space="preserve">
+    <value>Қолжетімді рұқсаттар</value>
+  </data>
+  <data name="Dashboard_PermissionsLead" xml:space="preserve">
+    <value>Рөліңізге сәйкес серверде тексерілетін құқықтар.</value>
+  </data>
+  <data name="Permission_Dashboard" xml:space="preserve">
+    <value>Басқару тақтасын көру</value>
+  </data>
+  <data name="Permission_Directory" xml:space="preserve">
+    <value>Студенттер тізімін көру</value>
+  </data>
+  <data name="Permission_Profile" xml:space="preserve">
+    <value>Өз профилін өңдеу</value>
+  </data>
+  <data name="Permission_Logout" xml:space="preserve">
+    <value>Жүйеден шығу</value>
+  </data>
+  <data name="Permission_DeleteStudents" xml:space="preserve">
+    <value>Студенттерді жою</value>
+  </data>
+  <data name="Permission_AdminDashboard" xml:space="preserve">
+    <value>Әкімші тақтасына кіру</value>
+  </data>
+  <data name="Admin_Title" xml:space="preserve">
+    <value>Әкімші тақтасы</value>
+  </data>
+  <data name="Admin_Heading" xml:space="preserve">
+    <value>Әкімші тақтасы</value>
+  </data>
+  <data name="Admin_Lead" xml:space="preserve">
+    <value>Дерекқордан алынған нақты статистика және соңғы тіркелулер.</value>
+  </data>
+  <data name="Admin_ManageStudents" xml:space="preserve">
+    <value>Студенттерді басқару</value>
+  </data>
+  <data name="Admin_TotalUsers" xml:space="preserve">
+    <value>Барлық пайдаланушылар</value>
+  </data>
+  <data name="Admin_TotalStudents" xml:space="preserve">
+    <value>Студенттер</value>
+  </data>
+  <data name="Admin_TotalAdmins" xml:space="preserve">
+    <value>Әкімшілер</value>
+  </data>
+  <data name="Admin_NewThisWeek" xml:space="preserve">
+    <value>Соңғы 7 күндегі жаңа студенттер</value>
+  </data>
+  <data name="Admin_RecentRegistrations" xml:space="preserve">
+    <value>Соңғы тіркелулер</value>
+  </data>
+  <data name="Admin_NoUsersTitle" xml:space="preserve">
+    <value>Әзірге тіркелу жоқ</value>
+  </data>
+  <data name="Admin_NoUsersText" xml:space="preserve">
+    <value>Жаңа пайдаланушылар осы жерде көрсетіледі.</value>
+  </data>
+  <data name="Admin_Permissions" xml:space="preserve">
+    <value>Әкімші рұқсаттары</value>
+  </data>
+  <data name="Admin_PermView" xml:space="preserve">
+    <value>Студенттер тізімін email-мен бірге көру</value>
+  </data>
+  <data name="Admin_PermDelete" xml:space="preserve">
+    <value>Student аккаунттарын жою</value>
+  </data>
+  <data name="Admin_PermStats" xml:space="preserve">
+    <value>Жүйе статистикасын көру</value>
+  </data>
+  <data name="Admin_PermNoAdminDelete" xml:space="preserve">
+    <value>Басқа әкімшіні жоюға болмайды</value>
+  </data>
+  <data name="Admin_PermNoSelfDelete" xml:space="preserve">
+    <value>Өз аккаунтын жоюға болмайды</value>
+  </data>
+  <data name="Admin_SecurityNote" xml:space="preserve">
+    <value>Әр жою сұранысында мақсатты аккаунттың рөлі серверде тексеріледі.</value>
+  </data>
+  <data name="Students_Title" xml:space="preserve">
+    <value>Студенттер тізімі</value>
+  </data>
+  <data name="Students_Eyebrow" xml:space="preserve">
+    <value>Каталог</value>
+  </data>
+  <data name="Students_Heading" xml:space="preserve">
+    <value>Студенттер тізімі</value>
+  </data>
+  <data name="Students_Lead" xml:space="preserve">
+    <value>Жүйеде барлығы {0} студент тіркелген.</value>
+  </data>
+  <data name="Students_AdminMode" xml:space="preserve">
+    <value>Әкімші режимі</value>
+  </data>
+  <data name="Students_SearchLabel" xml:space="preserve">
+    <value>Іздеу</value>
+  </data>
+  <data name="Students_SearchPlaceholder" xml:space="preserve">
+    <value>Аты немесе тегі бойынша іздеу</value>
+  </data>
+  <data name="Students_SearchPlaceholderAdmin" xml:space="preserve">
+    <value>Аты, тегі немесе email бойынша іздеу</value>
+  </data>
+  <data name="Students_SortLabel" xml:space="preserve">
+    <value>Сұрыптау</value>
+  </data>
+  <data name="Students_Apply" xml:space="preserve">
+    <value>Қолдану</value>
+  </data>
+  <data name="Students_Reset" xml:space="preserve">
+    <value>Тазалау</value>
+  </data>
+  <data name="Students_Showing" xml:space="preserve">
+    <value>{0}–{1} көрсетілген, барлығы {2}</value>
+  </data>
+  <data name="Students_SearchFor" xml:space="preserve">
+    <value>Іздеу сұрауы:</value>
+  </data>
+  <data name="Students_EmptyTitle" xml:space="preserve">
+    <value>Әзірге студенттер жоқ</value>
+  </data>
+  <data name="Students_EmptyText" xml:space="preserve">
+    <value>Студенттер тіркелгеннен кейін осы жерде көрсетіледі.</value>
+  </data>
+  <data name="Students_NoResultsTitle" xml:space="preserve">
+    <value>Ештеңе табылмады</value>
+  </data>
+  <data name="Students_NoResultsText" xml:space="preserve">
+    <value>«{0}» сұрауы бойынша студент табылмады. Басқа сөзбен іздеп көріңіз.</value>
+  </data>
+  <data name="Students_DeleteConfirmTitle" xml:space="preserve">
+    <value>Студентті жою керек пе?</value>
+  </data>
+  <data name="Students_DeleteConfirmMessage" xml:space="preserve">
+    <value>{0} аккаунты біржола жойылады. Бұл әрекетті қайтару мүмкін емес.</value>
+  </data>
+  <data name="Students_DeleteConfirmOk" xml:space="preserve">
+    <value>Иә, жою</value>
+  </data>
+  <data name="Students_DeleteSuccess" xml:space="preserve">
+    <value>{0} студенті сәтті жойылды.</value>
+  </data>
+  <data name="Students_DeleteNotFound" xml:space="preserve">
+    <value>Пайдаланушы табылмады немесе бұрын жойылған.</value>
+  </data>
+  <data name="Students_DeleteSelf" xml:space="preserve">
+    <value>Өз аккаунтыңызды бұл бет арқылы жоюға болмайды.</value>
+  </data>
+  <data name="Students_DeleteAdmin" xml:space="preserve">
+    <value>Әкімші аккаунтын студентті жою әрекеті арқылы жоюға болмайды.</value>
+  </data>
+  <data name="Students_DeleteNotStudent" xml:space="preserve">
+    <value>Тек Student рөліндегі аккаунттарды жоюға болады.</value>
+  </data>
+  <data name="Students_DeleteFailed" xml:space="preserve">
+    <value>Студентті жою мүмкін болмады. Кейінірек қайталап көріңіз.</value>
+  </data>
+  <data name="Sort_NameAsc" xml:space="preserve">
+    <value>Аты (А → Я)</value>
+  </data>
+  <data name="Sort_NameDesc" xml:space="preserve">
+    <value>Аты (Я → А)</value>
+  </data>
+  <data name="Sort_Newest" xml:space="preserve">
+    <value>Алдымен жаңалары</value>
+  </data>
+  <data name="Sort_Oldest" xml:space="preserve">
+    <value>Алдымен ескілері</value>
+  </data>
+  <data name="Table_Student" xml:space="preserve">
+    <value>Студент</value>
+  </data>
+  <data name="Table_Name" xml:space="preserve">
+    <value>Аты-жөні</value>
+  </data>
+  <data name="Table_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Table_Role" xml:space="preserve">
+    <value>Рөлі</value>
+  </data>
+  <data name="Table_Registered" xml:space="preserve">
+    <value>Тіркелген күні</value>
+  </data>
+  <data name="Table_Actions" xml:space="preserve">
+    <value>Әрекеттер</value>
+  </data>
+  <data name="Pagination_Label" xml:space="preserve">
+    <value>Беттер</value>
+  </data>
+  <data name="Pagination_Previous" xml:space="preserve">
+    <value>Алдыңғы</value>
+  </data>
+  <data name="Pagination_Next" xml:space="preserve">
+    <value>Келесі</value>
+  </data>
+  <data name="Pagination_Page" xml:space="preserve">
+    <value>{0}-бет</value>
+  </data>
+  <data name="Pagination_Summary" xml:space="preserve">
+    <value>{0}-бет, барлығы {1} бет</value>
+  </data>
+  <data name="Profile_Title" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="Profile_Heading" xml:space="preserve">
+    <value>Менің профилім</value>
+  </data>
+  <data name="Profile_Lead" xml:space="preserve">
+    <value>Жеке деректеріңіз. Тек аты мен тегін өзгертуге болады.</value>
+  </data>
+  <data name="Profile_EditTitle" xml:space="preserve">
+    <value>Аты-жөнді өңдеу</value>
+  </data>
+  <data name="Profile_ReadOnlyNote" xml:space="preserve">
+    <value>Email мен рөлді профиль арқылы өзгерту мүмкін емес — рөлдерді тек жүйе басқарады.</value>
+  </data>
+  <data name="Profile_Save" xml:space="preserve">
+    <value>Сақтау</value>
+  </data>
+  <data name="Denied_Title" xml:space="preserve">
+    <value>Қолжетімділік жоқ</value>
+  </data>
+  <data name="Denied_Code" xml:space="preserve">
+    <value>Қолжетімділікке тыйым салынған</value>
+  </data>
+  <data name="Denied_Heading" xml:space="preserve">
+    <value>Бұл бетке рұқсатыңыз жоқ</value>
+  </data>
+  <data name="Denied_Text" xml:space="preserve">
+    <value>Ағымдағы рөліңіздің бұл әрекетті орындауға құқығы жеткіліксіз. Қажет болса, әкімшіге хабарласыңыз.</value>
+  </data>
+  <data name="Denied_CurrentRole" xml:space="preserve">
+    <value>Ағымдағы рөліңіз:</value>
+  </data>
+  <data name="Denied_Requested" xml:space="preserve">
+    <value>Сұралған бет:</value>
+  </data>
+  <data name="Denied_BackToDashboard" xml:space="preserve">
+    <value>Басқару тақтасына оралу</value>
+  </data>
+  <data name="NotFound_Title" xml:space="preserve">
+    <value>Бет табылмады</value>
+  </data>
+  <data name="NotFound_Code" xml:space="preserve">
+    <value>Табылмады</value>
+  </data>
+  <data name="NotFound_Heading" xml:space="preserve">
+    <value>Бет табылмады</value>
+  </data>
+  <data name="NotFound_Text" xml:space="preserve">
+    <value>Сіз іздеген бет жоқ немесе жылжытылған. Мекенжайды тексеріңіз.</value>
+  </data>
+  <data name="Status_Title" xml:space="preserve">
+    <value>Сұраныс орындалмады</value>
+  </data>
+  <data name="Status_Code" xml:space="preserve">
+    <value>Сұраныс қатесі</value>
+  </data>
+  <data name="Status_Heading" xml:space="preserve">
+    <value>Сұранысты өңдеу мүмкін болмады</value>
+  </data>
+  <data name="Status_Text" xml:space="preserve">
+    <value>Сұраныс жарамсыз немесе қауіпсіздік тексерісінен өтпеді. Бетті жаңартып, қайталап көріңіз.</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Сервер қатесі</value>
+  </data>
+  <data name="Error_Code" xml:space="preserve">
+    <value>Сервер қатесі</value>
+  </data>
+  <data name="Error_Heading" xml:space="preserve">
+    <value>Бірдеңе дұрыс болмады</value>
+  </data>
+  <data name="Error_Text" xml:space="preserve">
+    <value>Сұранысты өңдеу кезінде күтпеген қате орын алды. Қате журналға жазылды.</value>
+  </data>
+  <data name="Error_RequestId" xml:space="preserve">
+    <value>Сұраныс идентификаторы:</value>
+  </data>
+  <data name="Validation_Required" xml:space="preserve">
+    <value>«{0}» өрісін толтыру міндетті.</value>
+  </data>
+  <data name="Validation_StringLength" xml:space="preserve">
+    <value>«{0}» өрісі {2}–{1} таңбадан тұруы керек.</value>
+  </data>
+  <data name="Validation_StringLengthMax" xml:space="preserve">
+    <value>«{0}» өрісі {1} таңбадан аспауы керек.</value>
+  </data>
+  <data name="Validation_Email" xml:space="preserve">
+    <value>Жарамды email мекенжайын енгізіңіз.</value>
+  </data>
+  <data name="Validation_PasswordLength" xml:space="preserve">
+    <value>«{0}» кемінде {2} таңбадан тұруы керек (ең көбі {1}).</value>
+  </data>
+  <data name="Validation_PasswordCompare" xml:space="preserve">
+    <value>«{0}» және «{1}» сәйкес келмейді.</value>
+  </data>
+  <data name="Validation_Invalid" xml:space="preserve">
+    <value>«{0}» өрісінің мәні жарамсыз.</value>
+  </data>
+  <data name="Validation_ValueInvalid" xml:space="preserve">
+    <value>Енгізілген мән жарамсыз.</value>
+  </data>
+  <data name="Validation_ValueRequired" xml:space="preserve">
+    <value>Мән енгізу қажет.</value>
+  </data>
+  <data name="Identity_DefaultError" xml:space="preserve">
+    <value>Белгісіз қате орын алды.</value>
+  </data>
+  <data name="Identity_ConcurrencyFailure" xml:space="preserve">
+    <value>Деректер басқа сұраныспен өзгертілді. Бетті жаңартып, қайталап көріңіз.</value>
+  </data>
+  <data name="Identity_PasswordMismatch" xml:space="preserve">
+    <value>Құпия сөз қате.</value>
+  </data>
+  <data name="Identity_InvalidToken" xml:space="preserve">
+    <value>Жарамсыз токен.</value>
+  </data>
+  <data name="Identity_RecoveryCodeRedemptionFailed" xml:space="preserve">
+    <value>Қалпына келтіру коды қабылданбады.</value>
+  </data>
+  <data name="Identity_LoginAlreadyAssociated" xml:space="preserve">
+    <value>Бұл сыртқы логин басқа аккаунтқа байланыстырылған.</value>
+  </data>
+  <data name="Identity_InvalidUserName" xml:space="preserve">
+    <value>«{0}» пайдаланушы аты жарамсыз: тек әріптер, сандар және -._@+ таңбалары рұқсат етіледі.</value>
+  </data>
+  <data name="Identity_InvalidEmail" xml:space="preserve">
+    <value>«{0}» email мекенжайы жарамсыз.</value>
+  </data>
+  <data name="Identity_DuplicateUserName" xml:space="preserve">
+    <value>«{0}» пайдаланушы аты бос емес.</value>
+  </data>
+  <data name="Identity_DuplicateEmail" xml:space="preserve">
+    <value>«{0}» email мекенжайымен аккаунт бұрыннан тіркелген.</value>
+  </data>
+  <data name="Identity_InvalidRoleName" xml:space="preserve">
+    <value>«{0}» рөл атауы жарамсыз.</value>
+  </data>
+  <data name="Identity_DuplicateRoleName" xml:space="preserve">
+    <value>«{0}» рөлі бұрыннан бар.</value>
+  </data>
+  <data name="Identity_UserAlreadyHasPassword" xml:space="preserve">
+    <value>Пайдаланушының құпия сөзі бұрыннан орнатылған.</value>
+  </data>
+  <data name="Identity_UserLockoutNotEnabled" xml:space="preserve">
+    <value>Бұл пайдаланушы үшін бұғаттау қосылмаған.</value>
+  </data>
+  <data name="Identity_UserAlreadyInRole" xml:space="preserve">
+    <value>Пайдаланушы «{0}» рөлінде бұрыннан бар.</value>
+  </data>
+  <data name="Identity_UserNotInRole" xml:space="preserve">
+    <value>Пайдаланушы «{0}» рөлінде емес.</value>
+  </data>
+  <data name="Identity_PasswordTooShort" xml:space="preserve">
+    <value>Құпия сөз кемінде {0} таңбадан тұруы керек.</value>
+  </data>
+  <data name="Identity_PasswordRequiresUniqueChars" xml:space="preserve">
+    <value>Құпия сөзде кемінде {0} әртүрлі таңба болуы керек.</value>
+  </data>
+  <data name="Identity_PasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>Құпия сөзде кемінде бір арнайы таңба (мысалы, ! @ # $) болуы керек.</value>
+  </data>
+  <data name="Identity_PasswordRequiresDigit" xml:space="preserve">
+    <value>Құпия сөзде кемінде бір цифр (0–9) болуы керек.</value>
+  </data>
+  <data name="Identity_PasswordRequiresLower" xml:space="preserve">
+    <value>Құпия сөзде кемінде бір кіші әріп болуы керек.</value>
+  </data>
+  <data name="Identity_PasswordRequiresUpper" xml:space="preserve">
+    <value>Құпия сөзде кемінде бір бас әріп болуы керек.</value>
+  </data>
+</root>

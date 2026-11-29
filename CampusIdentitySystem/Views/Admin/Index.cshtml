@@ -1,0 +1,110 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = L["Admin_Title"];
+}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow"><icon name="shield" />@L["Role_Admin"]</span>
+        <h1>@L["Admin_Heading"]</h1>
+        <p>@L["Admin_Lead"]</p>
+    </div>
+    <a class="btn btn-primary" asp-controller="Students" asp-action="Index"><icon name="users" />@L["Admin_ManageStudents"]</a>
+</div>
+
+<div class="grid grid-4">
+    <div class="card stat">
+        <span class="stat-icon"><icon name="users" class="icon-lg" /></span>
+        <div>
+            <div class="stat-label">@L["Admin_TotalUsers"]</div>
+            <div class="stat-value" data-testid="total-users">@Model.TotalUsers.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="card stat">
+        <span class="stat-icon green"><icon name="cap" class="icon-lg" /></span>
+        <div>
+            <div class="stat-label">@L["Admin_TotalStudents"]</div>
+            <div class="stat-value" data-testid="total-students">@Model.TotalStudents.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="card stat">
+        <span class="stat-icon gold"><icon name="shield" class="icon-lg" /></span>
+        <div>
+            <div class="stat-label">@L["Admin_TotalAdmins"]</div>
+            <div class="stat-value" data-testid="total-admins">@Model.TotalAdmins.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="card stat">
+        <span class="stat-icon"><icon name="clock" class="icon-lg" /></span>
+        <div>
+            <div class="stat-label">@L["Admin_NewThisWeek"]</div>
+            <div class="stat-value">@Model.NewStudentsLast7Days.ToString("N0")</div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-3 section-sm">
+    <section class="card table-card span-2" aria-labelledby="recent-title">
+        <div class="card-title card-pad"><icon name="clock" /><h2 id="recent-title">@L["Admin_RecentRegistrations"]</h2></div>
+        @if (Model.RecentRegistrations.Count == 0)
+        {
+            <div class="empty-state">
+                <span class="empty-icon"><icon name="users" class="icon-lg" /></span>
+                <h3>@L["Admin_NoUsersTitle"]</h3>
+                <p>@L["Admin_NoUsersText"]</p>
+            </div>
+        }
+        else
+        {
+            <table class="table table-responsive">
+                <thead>
+                    <tr>
+                        <th scope="col">@L["Table_Name"]</th>
+                        <th scope="col">@L["Table_Role"]</th>
+                        <th scope="col">@L["Table_Registered"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.RecentRegistrations)
+                    {
+                        <tr>
+                            <td class="cell-main">
+                                <div class="person">
+                                    <span class="avatar tone-@Avatar.Tone(user.Email)" aria-hidden="true">@user.Initials</span>
+                                    <div><strong>@user.FullName</strong><span>@user.Email</span></div>
+                                </div>
+                            </td>
+                            <td data-label="@L["Table_Role"]">
+                                @if (user.Role == RoleNames.Admin)
+                                {
+                                    <span class="badge badge-admin"><icon name="shield" />@L["Role_Admin"]</span>
+                                }
+                                else if (user.Role == RoleNames.Student)
+                                {
+                                    <span class="badge badge-student"><icon name="cap" />@L["Role_Student"]</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-neutral">@L["Role_None"]</span>
+                                }
+                            </td>
+                            <td data-label="@L["Table_Registered"]">@user.CreatedAt.ToLocalTime().ToString("d MMM yyyy, HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    <section class="card" aria-labelledby="admin-perm-title">
+        <div class="card-title"><icon name="key" /><h2 id="admin-perm-title">@L["Admin_Permissions"]</h2></div>
+        <ul class="check-list">
+            <li><icon name="check-circle" /><span>@L["Admin_PermView"]</span></li>
+            <li><icon name="check-circle" /><span>@L["Admin_PermDelete"]</span></li>
+            <li><icon name="check-circle" /><span>@L["Admin_PermStats"]</span></li>
+            <li class="no"><icon name="x-circle" /><span>@L["Admin_PermNoAdminDelete"]</span></li>
+            <li class="no"><icon name="x-circle" /><span>@L["Admin_PermNoSelfDelete"]</span></li>
+        </ul>
+        <div class="note note-top"><icon name="info" /><span>@L["Admin_SecurityNote"]</span></div>
+    </section>
+</div>

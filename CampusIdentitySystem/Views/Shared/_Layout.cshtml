@@ -1,0 +1,221 @@
+﻿@using System.Security.Claims
+@using CampusIdentitySystem.Services
+@{
+    var uiCulture = CultureInfo.CurrentUICulture.Name;
+    var htmlLang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
+    var isAdmin = isSignedIn && User.IsInRole(RoleNames.Admin);
+    var firstName = User.FindFirstValue(ClaimTypes.GivenName) ?? string.Empty;
+    var lastName = User.FindFirstValue(ClaimTypes.Surname) ?? string.Empty;
+    var displayName = $"{firstName} {lastName}".Trim();
+    var returnUrl = $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}";
+    var toastSuccess = TempData[ToastExtensions.SuccessKey] as string;
+    var toastError = TempData[ToastExtensions.ErrorKey] as string;
+
+    string NavClass(string name) => string.Equals(controller, name, StringComparison.OrdinalIgnoreCase) ? "nav-link active" : "nav-link";
+    string? Current(string name) => string.Equals(controller, name, StringComparison.OrdinalIgnoreCase) ? "page" : null;
+
+    var i18n = new Dictionary<string, string>
+    {
+        ["showPassword"] = L["Js_ShowPassword"],
+        ["hidePassword"] = L["Js_HidePassword"],
+        ["ruleMet"] = L["Js_RuleMet"],
+        ["ruleNotMet"] = L["Js_RuleNotMet"],
+        ["confirmTitle"] = L["Js_ConfirmTitle"],
+        ["confirmMessage"] = L["Js_ConfirmMessage"],
+        ["confirmOk"] = L["Common_Confirm"],
+        ["themeChanged"] = L["Js_ThemeChanged"],
+        ["theme_light"] = L["Theme_Light"],
+        ["theme_dark"] = L["Theme_Dark"],
+        ["theme_system"] = L["Theme_System"]
+    };
+}
+<!DOCTYPE html>
+<html lang="@htmlLang" data-theme="light" data-theme-pref="system">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="@L["Meta_Description"]" />
+    <title>@ViewData["Title"] · CampusIdentity</title>
+    <script src="~/js/theme-init.js" asp-append-version="true"></script>
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#main-content">@L["Nav_SkipToContent"]</a>
+
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="@L["Brand_HomeLink"]">
+                <span class="brand-mark"><icon name="logo" /></span>
+                <span class="brand-text">
+                    <span class="brand-name">CampusIdentity</span>
+                    <span class="brand-sub">@L["Brand_Attribution"]</span>
+                </span>
+            </a>
+
+            <nav id="main-nav" class="nav" aria-label="@L["Nav_Main"]">
+                <a class="@NavClass("Home")" aria-current="@Current("Home")" asp-controller="Home" asp-action="Index"><icon name="home" />@L["Nav_Home"]</a>
+                @if (isSignedIn)
+                {
+                    <a class="@NavClass("Dashboard")" aria-current="@Current("Dashboard")" asp-controller="Dashboard" asp-action="Index"><icon name="dashboard" />@L["Nav_Dashboard"]</a>
+                    <a class="@NavClass("Students")" aria-current="@Current("Students")" asp-controller="Students" asp-action="Index"><icon name="users" />@L["Nav_Students"]</a>
+                    @if (isAdmin)
+                    {
+                        <a class="@NavClass("Admin")" aria-current="@Current("Admin")" asp-controller="Admin" asp-action="Index"><icon name="shield" />@L["Nav_Admin"]</a>
+                    }
+                }
+            </nav>
+
+            <div class="toolbar">
+                <div class="dropdown" data-dropdown>
+                    <button type="button" class="btn btn-ghost btn-sm dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" title="@L["Toolbar_Language"]">
+                        <icon name="globe" />
+                        <span>@CultureSettings.Languages.First(l => l.Culture == uiCulture).Short</span>
+                        <span class="visually-hidden">@L["Toolbar_Language"]</span>
+                    </button>
+                    <div id="lang-menu" class="dropdown-menu">
+                        <div class="dropdown-label">@L["Toolbar_Language"]</div>
+                        <form asp-controller="Home" asp-action="SetLanguage" method="post">
+                            <input type="hidden" name="returnUrl" value="@returnUrl" />
+                            @foreach (var language in CultureSettings.Languages)
+                            {
+                                <button type="submit" name="culture" value="@language.Culture" class="dropdown-item" lang="@language.Culture"
+                                        aria-current="@(language.Culture == uiCulture ? "true" : null)">
+                                    @language.NativeName
+                                    <icon name="check" class="check" />
+                                </button>
+                            }
+                        </form>
+                    </div>
+                </div>
+
+                <div class="dropdown" data-dropdown>
+                    <button type="button" class="btn btn-ghost btn-icon dropdown-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="theme-menu" title="@L["Toolbar_Theme"]">
+                        <icon name="sun" class="theme-icon theme-icon-light" />
+                        <icon name="moon" class="theme-icon theme-icon-dark" />
+                        <icon name="monitor" class="theme-icon theme-icon-system" />
+                        <span class="visually-hidden">@L["Toolbar_Theme"]</span>
+                    </button>
+                    <div id="theme-menu" class="dropdown-menu" role="menu" aria-label="@L["Toolbar_Theme"]">
+                        <div class="dropdown-label" aria-hidden="true">@L["Toolbar_Theme"]</div>
+                        <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false" data-theme-option="light"><icon name="sun" />@L["Theme_Light"]<icon name="check" class="check" /></button>
+                        <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false" data-theme-option="dark"><icon name="moon" />@L["Theme_Dark"]<icon name="check" class="check" /></button>
+                        <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false" data-theme-option="system"><icon name="monitor" />@L["Theme_System"]<icon name="check" class="check" /></button>
+                    </div>
+                </div>
+
+                @if (isSignedIn)
+                {
+                    <div class="dropdown" data-dropdown>
+                        <button type="button" class="btn btn-ghost dropdown-toggle user-chip" aria-haspopup="true" aria-expanded="false" aria-controls="user-menu">
+                            <span class="avatar tone-@Avatar.Tone(User.Identity!.Name)" aria-hidden="true">@Avatar.Initials(firstName, lastName)</span>
+                            <span class="user-chip-name">@firstName</span>
+                            <span class="visually-hidden">@L["Toolbar_UserMenu"]</span>
+                            <icon name="chevron-down" class="chev" />
+                        </button>
+                        <div id="user-menu" class="dropdown-menu">
+                            <div class="dropdown-header">
+                                <strong>@displayName</strong>
+                                <span>@User.Identity!.Name</span>
+                                <div class="mt-badge">
+                                    @if (isAdmin)
+                                    {
+                                        <span class="badge badge-admin"><icon name="shield" />@L["Role_Admin"]</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-student"><icon name="cap" />@L["Role_Student"]</span>
+                                    }
+                                </div>
+                            </div>
+                            <a class="dropdown-item" asp-controller="Dashboard" asp-action="Index"><icon name="dashboard" />@L["Nav_Dashboard"]</a>
+                            <a class="dropdown-item" asp-controller="Profile" asp-action="Index"><icon name="user" />@L["Nav_Profile"]</a>
+                            @if (isAdmin)
+                            {
+                                <a class="dropdown-item" asp-controller="Admin" asp-action="Index"><icon name="shield" />@L["Nav_Admin"]</a>
+                            }
+                            <div class="dropdown-divider" role="separator"></div>
+                            <form asp-controller="Account" asp-action="Logout" method="post">
+                                <button type="submit" class="dropdown-item danger"><icon name="log-out" />@L["Nav_Logout"]</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <a class="btn btn-ghost btn-sm" asp-controller="Account" asp-action="Login"><icon name="log-in" /><span class="label-text">@L["Nav_Login"]</span></a>
+                    <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Register"><icon name="user-plus" /><span class="label-text">@L["Nav_Register"]</span></a>
+                }
+
+                <button type="button" class="btn btn-ghost btn-icon nav-toggle" data-nav-toggle aria-controls="main-nav" aria-expanded="false">
+                    <icon name="menu" />
+                    <span class="visually-hidden">@L["Nav_Toggle"]</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <div class="container page">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span><strong>Alua — Week 5 Coursework</strong> · CampusIdentitySystem</span>
+            <span>@L["Footer_Stack"]</span>
+        </div>
+    </footer>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false">
+        @if (!string.IsNullOrEmpty(toastSuccess))
+        {
+            <div class="toast" role="status">
+                <icon name="check-circle" />
+                <div class="toast-body">@toastSuccess</div>
+                <button type="button" class="btn btn-ghost btn-icon toast-close" data-toast-close aria-label="@L["Common_Close"]"><icon name="x" /></button>
+            </div>
+        }
+        @if (!string.IsNullOrEmpty(toastError))
+        {
+            <div class="toast toast-error" role="alert">
+                <icon name="alert" />
+                <div class="toast-body">@toastError</div>
+                <button type="button" class="btn btn-ghost btn-icon toast-close" data-toast-close aria-label="@L["Common_Close"]"><icon name="x" /></button>
+            </div>
+        }
+    </div>
+
+    <template id="toast-template">
+        <div class="toast" role="status">
+            <icon name="check-circle" />
+            <div class="toast-body"></div>
+            <button type="button" class="btn btn-ghost btn-icon toast-close" data-toast-close aria-label="@L["Common_Close"]"><icon name="x" /></button>
+        </div>
+    </template>
+
+    <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+        <form method="dialog">
+            <div class="dialog-body">
+                <span class="dialog-icon"><icon name="alert" /></span>
+                <div>
+                    <h2 id="confirm-dialog-title" data-dialog-title>@L["Js_ConfirmTitle"]</h2>
+                    <p id="confirm-dialog-message" data-dialog-message>@L["Js_ConfirmMessage"]</p>
+                </div>
+            </div>
+            <div class="dialog-actions">
+                <button type="submit" value="cancel" class="btn btn-ghost" data-dialog-cancel>@L["Common_Cancel"]</button>
+                <button type="submit" value="confirm" class="btn btn-danger" data-dialog-ok><icon name="trash" /><span>@L["Common_Confirm"]</span></button>
+            </div>
+        </form>
+    </dialog>
+
+    <script id="i18n" type="application/json">@Json.Serialize(i18n)</script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

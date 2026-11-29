@@ -1,0 +1,67 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = L["Profile_Title"];
+}
+
+<div class="page-header">
+    <div>
+        <span class="eyebrow"><icon name="user" />@L["Nav_Profile"]</span>
+        <h1>@L["Profile_Heading"]</h1>
+        <p>@L["Profile_Lead"]</p>
+    </div>
+</div>
+
+<div class="grid grid-2">
+    <section class="card" aria-labelledby="profile-info-title">
+        <div class="profile-head">
+            <span class="avatar avatar-lg tone-@Avatar.Tone(Model.Email)" aria-hidden="true">@Model.Initials</span>
+            <div>
+                <h2 id="profile-info-title">@Model.FullName</h2>
+                @if (Model.Role == RoleNames.Admin)
+                {
+                    <span class="badge badge-admin"><icon name="shield" />@L["Role_Admin"]</span>
+                }
+                else
+                {
+                    <span class="badge badge-student"><icon name="cap" />@L["Role_Student"]</span>
+                }
+            </div>
+        </div>
+        <dl class="info-list">
+            <div class="info-row"><dt><icon name="user" />@L["Field_FirstName"]</dt><dd>@Model.FirstName</dd></div>
+            <div class="info-row"><dt><icon name="user" />@L["Field_LastName"]</dt><dd>@Model.LastName</dd></div>
+            <div class="info-row"><dt><icon name="mail" />@L["Field_Email"]</dt><dd>@Model.Email</dd></div>
+            <div class="info-row"><dt><icon name="badge" />@L["Table_Role"]</dt><dd>@L["Role_" + Model.Role]</dd></div>
+            <div class="info-row"><dt><icon name="calendar" />@L["Table_Registered"]</dt><dd>@Model.CreatedAt.ToLocalTime().ToString("D")</dd></div>
+        </dl>
+    </section>
+
+    <section class="card" aria-labelledby="profile-edit-title">
+        <div class="card-title"><icon name="edit" /><h2 id="profile-edit-title">@L["Profile_EditTitle"]</h2></div>
+        <form asp-controller="Profile" asp-action="Update" method="post" class="form-grid" novalidate>
+            <div asp-validation-summary="ModelOnly" role="alert"></div>
+            <div class="field">
+                <label asp-for="Edit.FirstName"></label>
+                <input asp-for="Edit.FirstName" class="input" autocomplete="given-name" />
+                <span asp-validation-for="Edit.FirstName"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Edit.LastName"></label>
+                <input asp-for="Edit.LastName" class="input" autocomplete="family-name" />
+                <span asp-validation-for="Edit.LastName"></span>
+            </div>
+            <div class="field">
+                <label for="readonly-email">@L["Field_Email"]</label>
+                <input id="readonly-email" class="input" value="@Model.Email" readonly aria-describedby="readonly-note" />
+            </div>
+            <div id="readonly-note" class="note"><icon name="lock" /><span>@L["Profile_ReadOnlyNote"]</span></div>
+            <div>
+                <button type="submit" class="btn btn-primary"><icon name="check" />@L["Profile_Save"]</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,95 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = L["Register_Title"];
+}
+
+<div class="auth">
+    <aside class="auth-aside">
+        <span class="brand-mark"><icon name="user-plus" /></span>
+        <h2>@L["Register_AsideTitle"]</h2>
+        <p>@L["Register_AsideText"]</p>
+        <ul class="check-list">
+            <li><icon name="check-circle" /><span>@L["Register_AsidePoint1"]</span></li>
+            <li><icon name="check-circle" /><span>@L["Register_AsidePoint2"]</span></li>
+            <li><icon name="check-circle" /><span>@L["Register_AsidePoint3"]</span></li>
+        </ul>
+        <div class="note"><icon name="info" /><span>@L["Register_RoleNote"]</span></div>
+    </aside>
+
+    <section class="auth-main">
+        <h1>@L["Register_Heading"]</h1>
+        <p class="subtitle">@L["Register_Subtitle"]</p>
+
+        <form asp-controller="Account" asp-action="Register" method="post" class="form-grid" novalidate>
+            <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+            <div class="form-row">
+                <div class="field">
+                    <label asp-for="FirstName"></label>
+                    <input asp-for="FirstName" class="input" autocomplete="given-name" placeholder="@L["Placeholder_FirstName"]" />
+                    <span asp-validation-for="FirstName"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="LastName"></label>
+                    <input asp-for="LastName" class="input" autocomplete="family-name" placeholder="@L["Placeholder_LastName"]" />
+                    <span asp-validation-for="LastName"></span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="input" autocomplete="email" inputmode="email" placeholder="@L["Placeholder_Email"]" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div class="field">
+                <label asp-for="Password"></label>
+                <div class="input-group">
+                    <input asp-for="Password" class="input" autocomplete="new-password" aria-describedby="pw-rules" data-password-rules />
+                    <button type="button" class="btn btn-ghost input-addon" data-password-toggle aria-controls="Password"
+                            aria-pressed="false" aria-label="@L["Js_ShowPassword"]" title="@L["Js_ShowPassword"]">
+                        <icon name="eye" class="when-hidden" />
+                        <icon name="eye-off" class="when-visible" />
+                    </button>
+                </div>
+                <ul id="pw-rules" class="pw-rules" aria-label="@L["Register_PasswordRules"]">
+                    <li data-rule="length"><icon name="x" class="dot-icon" /><icon name="check" class="ok-icon" />@L["Rule_Length"]<span class="visually-hidden rule-state"></span></li>
+                    <li data-rule="upper"><icon name="x" class="dot-icon" /><icon name="check" class="ok-icon" />@L["Rule_Upper"]<span class="visually-hidden rule-state"></span></li>
+                    <li data-rule="lower"><icon name="x" class="dot-icon" /><icon name="check" class="ok-icon" />@L["Rule_Lower"]<span class="visually-hidden rule-state"></span></li>
+                    <li data-rule="digit"><icon name="x" class="dot-icon" /><icon name="check" class="ok-icon" />@L["Rule_Digit"]<span class="visually-hidden rule-state"></span></li>
+                    <li data-rule="special"><icon name="x" class="dot-icon" /><icon name="check" class="ok-icon" />@L["Rule_Special"]<span class="visually-hidden rule-state"></span></li>
+                </ul>
+                <span asp-validation-for="Password"></span>
+                @* Identity бірнеше құпия сөз қатесін қайтаруы мүмкін — бірінші қатені span көрсетеді, қалғандары осында. *@
+                @if (ViewData.ModelState.TryGetValue(nameof(RegisterViewModel.Password), out var passwordState) && passwordState.Errors.Count > 1)
+                {
+                    @foreach (var error in passwordState.Errors.Skip(1))
+                    {
+                        <span class="field-validation-error">@error.ErrorMessage</span>
+                    }
+                }
+            </div>
+
+            <div class="field">
+                <label asp-for="ConfirmPassword"></label>
+                <div class="input-group">
+                    <input asp-for="ConfirmPassword" class="input" autocomplete="new-password" />
+                    <button type="button" class="btn btn-ghost input-addon" data-password-toggle aria-controls="ConfirmPassword"
+                            aria-pressed="false" aria-label="@L["Js_ShowPassword"]" title="@L["Js_ShowPassword"]">
+                        <icon name="eye" class="when-hidden" />
+                        <icon name="eye-off" class="when-visible" />
+                    </button>
+                </div>
+                <span asp-validation-for="ConfirmPassword"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block"><icon name="user-plus" />@L["Register_Submit"]</button>
+        </form>
+
+        <p class="auth-footer">@L["Register_HaveAccount"] <a asp-controller="Account" asp-action="Login">@L["Nav_Login"]</a></p>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

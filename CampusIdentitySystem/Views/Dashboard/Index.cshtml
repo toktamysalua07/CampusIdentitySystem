@@ -1,0 +1,96 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = L["Dashboard_Title"];
+    var permissions = new (string Key, bool Allowed)[]
+    {
+        ("Permission_Dashboard", true),
+        ("Permission_Directory", true),
+        ("Permission_Profile", true),
+        ("Permission_Logout", true),
+        ("Permission_DeleteStudents", Model.IsAdmin),
+        ("Permission_AdminDashboard", Model.IsAdmin)
+    };
+}
+
+<section class="card welcome" aria-labelledby="welcome-title">
+    <div class="welcome-id">
+        <span class="avatar avatar-lg tone-@Avatar.Tone(Model.Email)" aria-hidden="true">@Model.Initials</span>
+        <div>
+            <h1 id="welcome-title">@L["Dashboard_Greeting", Model.FirstName]</h1>
+            <div class="welcome-meta">
+                <span>@Model.FullName</span>
+                @if (Model.IsAdmin)
+                {
+                    <span class="badge badge-admin"><icon name="shield" />@L["Role_Admin"]</span>
+                }
+                else
+                {
+                    <span class="badge badge-student"><icon name="cap" />@L["Role_Student"]</span>
+                }
+            </div>
+        </div>
+    </div>
+    <a class="btn btn-secondary" asp-controller="Profile" asp-action="Index"><icon name="edit" />@L["Dashboard_EditProfile"]</a>
+</section>
+
+<div class="grid grid-3 section-sm">
+    <div class="card stat">
+        <span class="stat-icon"><icon name="calendar" class="icon-lg" /></span>
+        <div>
+            <div class="stat-label">@L["Dashboard_RegisteredOn"]</div>
+            <div class="stat-value small">@Model.CreatedAt.ToLocalTime().ToString("D")</div>
+        </div>
+    </div>
+    <div class="card stat">
+        <span class="stat-icon green"><icon name="users" class="icon-lg" /></span>
+        <div>
+            <div class="stat-label">@L["Dashboard_TotalStudents"]</div>
+            <div class="stat-value" data-testid="total-students">@Model.TotalStudents.ToString("N0")</div>
+        </div>
+    </div>
+    <div class="card stat">
+        <span class="stat-icon gold"><icon name="badge" class="icon-lg" /></span>
+        <div>
+            <div class="stat-label">@L["Dashboard_YourRole"]</div>
+            <div class="stat-value small">@L["Role_" + Model.Role]</div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-2 section-sm">
+    <div class="stack">
+        <h2 class="block-title">@L["Dashboard_Shortcuts"]</h2>
+        <a class="card shortcut" asp-controller="Profile" asp-action="Index">
+            <span class="stat-icon"><icon name="user" class="icon-lg" /></span>
+            <div><strong>@L["Nav_Profile"]</strong><span>@L["Dashboard_ProfileShortcut"]</span></div>
+            <icon name="arrow-right" class="arrow" />
+        </a>
+        <a class="card shortcut" asp-controller="Students" asp-action="Index">
+            <span class="stat-icon green"><icon name="users" class="icon-lg" /></span>
+            <div><strong>@L["Nav_Students"]</strong><span>@L["Dashboard_DirectoryShortcut"]</span></div>
+            <icon name="arrow-right" class="arrow" />
+        </a>
+        @if (Model.IsAdmin)
+        {
+            <a class="card shortcut" asp-controller="Admin" asp-action="Index">
+                <span class="stat-icon gold"><icon name="shield" class="icon-lg" /></span>
+                <div><strong>@L["Nav_Admin"]</strong><span>@L["Dashboard_AdminShortcut"]</span></div>
+                <icon name="arrow-right" class="arrow" />
+            </a>
+        }
+    </div>
+
+    <div class="card">
+        <div class="card-title"><icon name="key" /><h2>@L["Dashboard_Permissions"]</h2></div>
+        <p class="muted text-small">@L["Dashboard_PermissionsLead"]</p>
+        <ul class="check-list">
+            @foreach (var permission in permissions)
+            {
+                <li class="@(permission.Allowed ? null : "no")">
+                    <icon name="@(permission.Allowed ? "check-circle" : "x-circle")" />
+                    <span>@L[permission.Key]<span class="visually-hidden"> — @(permission.Allowed ? L["Common_Allowed"] : L["Common_NotAllowed"])</span></span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,20 @@
+@model ErrorViewModel
+@{
+    var isNotFound = Model.StatusCode == 404;
+    ViewData["Title"] = isNotFound ? L["NotFound_Title"] : L["Status_Title"];
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
+}
+
+<section class="card status-page" aria-labelledby="status-title">
+    <span class="status-icon soft"><icon name="@(isNotFound ? "search" : "info")" class="icon-xl" /></span>
+    <div class="status-code">@Model.StatusCode · @(isNotFound ? L["NotFound_Code"] : L["Status_Code"])</div>
+    <h1 id="status-title">@(isNotFound ? L["NotFound_Heading"] : L["Status_Heading"])</h1>
+    <p>@(isNotFound ? L["NotFound_Text"] : L["Status_Text"])</p>
+    <div class="status-actions">
+        <a class="btn btn-primary" asp-controller="Home" asp-action="Index"><icon name="home" />@L["Common_BackHome"]</a>
+        @if (isSignedIn)
+        {
+            <a class="btn" asp-controller="Dashboard" asp-action="Index"><icon name="dashboard" />@L["Nav_Dashboard"]</a>
+        }
+    </div>
+</section>

@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = L["Denied_Title"];
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
+    var deniedPath = ViewData["DeniedPath"] as string;
+}
+
+<section class="card status-page" aria-labelledby="denied-title">
+    <span class="status-icon"><icon name="lock" class="icon-xl" /></span>
+    <div class="status-code">403 · @L["Denied_Code"]</div>
+    <h1 id="denied-title">@L["Denied_Heading"]</h1>
+    <p>@L["Denied_Text"]</p>
+    @if (isSignedIn)
+    {
+        <p class="text-small">
+            @L["Denied_CurrentRole"]
+            @if (User.IsInRole(RoleNames.Admin))
+            {
+                <span class="badge badge-admin"><icon name="shield" />@L["Role_Admin"]</span>
+            }
+            else
+            {
+                <span class="badge badge-student"><icon name="cap" />@L["Role_Student"]</span>
+            }
+        </p>
+    }
+    @if (deniedPath is not null)
+    {
+        <p class="request-id">@L["Denied_Requested"] <code>@deniedPath</code></p>
+    }
+    <div class="status-actions">
+        @if (isSignedIn)
+        {
+            <a class="btn btn-primary" asp-controller="Dashboard" asp-action="Index"><icon name="dashboard" />@L["Denied_BackToDashboard"]</a>
+        }
+        else
+        {
+            <a class="btn btn-primary" asp-controller="Account" asp-action="Login"><icon name="log-in" />@L["Nav_Login"]</a>
+        }
+        <a class="btn" asp-controller="Home" asp-action="Index"><icon name="home" />@L["Common_BackHome"]</a>
+    </div>
+</section>
